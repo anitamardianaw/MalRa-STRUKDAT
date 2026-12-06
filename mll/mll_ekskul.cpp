@@ -3,11 +3,13 @@
 using namespace std;
 
 void createListSiswa(ListSiswa &LS) {
+    // I.S. belum terdefinisi; F.S. list siswa jadi NULL
     LS.first = NULL;
 }
 
 adrSiswa alokasiSiswa(InfotypeSiswa data) {
-    // bikin node siswa baru, list relasinya masih kosong
+    // I.S. data ada; F.S. balikin node siswa baru
+    // list relasi di-set NULL dulu karena belum ambil ekskul
     adrSiswa P = new ElmSiswa;
     P->info = data;
     P->firstRelasi = NULL;
@@ -16,7 +18,7 @@ adrSiswa alokasiSiswa(InfotypeSiswa data) {
 }
 
 void insertLastSiswa(ListSiswa &LS, adrSiswa P) {
-    // tambah siswa di posisi paling belakang
+    // I.S. LS & P ada; F.S. P masuk di akhir LS
     if (P != NULL) {
         if (LS.first == NULL) {
             LS.first = P;
@@ -31,7 +33,8 @@ void insertLastSiswa(ListSiswa &LS, adrSiswa P) {
 }
 
 adrSiswa findSiswa(ListSiswa LS, string nisn) {
-    // cari siswa pakai flag ketemu supaya tidak perlu break/return di tengah loop
+    // I.S. LS & nisn ada; F.S. balikin alamat siswa atau NULL
+    // pakai flag ketemu biar loop berhenti pas ketemu tanpa return di tengah
     adrSiswa P = LS.first;
     adrSiswa hasil = NULL;
     bool ketemu = false;
@@ -48,7 +51,7 @@ adrSiswa findSiswa(ListSiswa LS, string nisn) {
 }
 
 void deleteSiswa(ListSiswa &LS, string nisn, adrSiswa &P) {
-    // hapus semua relasi siswa dulu, baru lepas node siswanya dari LS
+    // I.S. LS & nisn ada; F.S. relasi & node siswa kehapus ke P
     P = NULL;
     if (LS.first != NULL) {
         adrSiswa curr = LS.first;
@@ -65,6 +68,7 @@ void deleteSiswa(ListSiswa &LS, string nisn, adrSiswa &P) {
         }
 
         if (ketemu) {
+            // bersihin dulu semua relasi milik siswa ini dan update jumlahPeserta ekskul
             adrRelasi R = curr->firstRelasi;
             while (R != NULL) {
                 adrRelasi hapusR = R;
@@ -76,6 +80,7 @@ void deleteSiswa(ListSiswa &LS, string nisn, adrSiswa &P) {
             }
             curr->firstRelasi = NULL;
 
+            // lepas node siswa dari list utama tanpa di-delete biar bisa dibalikin lewat P
             if (prev == NULL) {
                 LS.first = curr->next;
             } else {
@@ -88,11 +93,13 @@ void deleteSiswa(ListSiswa &LS, string nisn, adrSiswa &P) {
 }
 
 void createListEkskul(ListEkskul &LE) {
+    // I.S. belum terdefinisi; F.S. list ekskul jadi NULL
     LE.first = NULL;
 }
 
 adrEkskul alokasiEkskul(InfotypeEkskul data) {
-    // bikin node ekskul baru dengan jumlahPeserta awal 0
+    // I.S. data ada; F.S. balikin node ekskul baru
+    // jumlahPeserta dipaksa 0 di awal biar selalu sinkron sama relasi yang masuk
     adrEkskul C = new ElmEkskul;
     C->info = data;
     C->info.jumlahPeserta = 0;
@@ -101,7 +108,7 @@ adrEkskul alokasiEkskul(InfotypeEkskul data) {
 }
 
 void insertFirstEkskul(ListEkskul &LE, adrEkskul C) {
-    // tambah ekskul di posisi paling depan
+    // I.S. LE & C ada; F.S. C masuk di awal LE
     if (C != NULL) {
         C->next = LE.first;
         LE.first = C;
@@ -109,7 +116,7 @@ void insertFirstEkskul(ListEkskul &LE, adrEkskul C) {
 }
 
 adrEkskul findEkskul(ListEkskul LE, string kodeEkskul) {
-    // cari ekskul berdasarkan kodeEkskul
+    // I.S. LE & kode ada; F.S. balikin alamat ekskul atau NULL
     adrEkskul C = LE.first;
     adrEkskul hasil = NULL;
     bool ketemu = false;
@@ -126,9 +133,10 @@ adrEkskul findEkskul(ListEkskul LE, string kodeEkskul) {
 }
 
 void deleteEkskul(ListSiswa &LS, ListEkskul &LE, string kodeEkskul, adrEkskul &C) {
-    // bersihin relasi ke ekskul ini di semua siswa sebelum node ekskul dilepas
+    // I.S. LS, LE & kode ada; F.S. relasi & node ekskul kehapus ke C
     C = NULL;
     if (LE.first != NULL) {
+        // hapus relasi ekskul ini di semua siswa dulu sebelum node ekskul dilepas
         adrSiswa P = LS.first;
         while (P != NULL) {
             deleteRelasi(P, kodeEkskul);
@@ -161,7 +169,7 @@ void deleteEkskul(ListSiswa &LS, ListEkskul &LE, string kodeEkskul, adrEkskul &C
 }
 
 adrRelasi alokasiRelasi(adrEkskul C) {
-    // bikin node relasi yang menunjuk ke node ekskul C
+    // I.S. C ada; F.S. balikin node relasi baru
     adrRelasi R = new ElmRelasi;
     R->ekskul = C;
     R->next = NULL;
@@ -169,7 +177,7 @@ adrRelasi alokasiRelasi(adrEkskul C) {
 }
 
 void insertLastRelasi(adrSiswa P, adrRelasi R) {
-    // tambah relasi di paling akhir list relasi milik siswa P
+    // I.S. P & R ada; F.S. R masuk di akhir relasi P
     if (P != NULL && R != NULL) {
         if (P->firstRelasi == NULL) {
             P->firstRelasi = R;
@@ -180,6 +188,7 @@ void insertLastRelasi(adrSiswa P, adrRelasi R) {
             }
             Q->next = R;
         }
+        // tambah jumlahPeserta tiap ada relasi baru yang masuk
         if (R->ekskul != NULL) {
             R->ekskul->info.jumlahPeserta++;
         }
@@ -187,7 +196,7 @@ void insertLastRelasi(adrSiswa P, adrRelasi R) {
 }
 
 adrRelasi findRelasi(adrSiswa P, string kodeEkskul) {
-    // cek apakah siswa P sudah terdaftar pada kodeEkskul
+    // I.S. P & kode ada; F.S. balikin alamat relasi atau NULL
     adrRelasi hasil = NULL;
     if (P != NULL) {
         adrRelasi R = P->firstRelasi;
@@ -206,7 +215,7 @@ adrRelasi findRelasi(adrSiswa P, string kodeEkskul) {
 }
 
 void deleteRelasi(adrSiswa P, string kodeEkskul) {
-    // hapus satu relasi ekskul pada siswa P jika ditemukan
+    // I.S. P & kode ada; F.S. relasi ekskul tsb kehapus
     if (P != NULL && P->firstRelasi != NULL) {
         adrRelasi curr = P->firstRelasi;
         adrRelasi prev = NULL;
@@ -227,6 +236,7 @@ void deleteRelasi(adrSiswa P, string kodeEkskul) {
             } else {
                 prev->next = curr->next;
             }
+            // kurangin jumlahPeserta kalau relasinya berhasil dihapus
             if (curr->ekskul != NULL && curr->ekskul->info.jumlahPeserta > 0) {
                 curr->ekskul->info.jumlahPeserta--;
             }
@@ -236,6 +246,7 @@ void deleteRelasi(adrSiswa P, string kodeEkskul) {
 }
 
 void showAllSiswa(ListSiswa LS) {
+    // I.S. LS ada; F.S. tampil semua siswa
     if (LS.first == NULL) {
         cout << "Belum ada data siswa." << endl;
     } else {
@@ -250,7 +261,7 @@ void showAllSiswa(ListSiswa LS) {
 }
 
 void showAllEkskul(ListEkskul LE) {
-    // print semua ekskul beserta kuota & pesertanya
+    // I.S. LE ada; F.S. tampil semua ekskul
     if (LE.first == NULL) {
         cout << "Belum ada data ekskul." << endl;
     } else {
@@ -258,8 +269,8 @@ void showAllEkskul(ListEkskul LE) {
         int i = 1;
         while (C != NULL) {
             cout << i << ". " << C->info.kodeEkskul << " - " << C->info.namaEkskul
-                 << " | " << C->info.jamKegiatan
-                 << " | " << C->info.jumlahPeserta << "/" << C->info.kuota << endl;
+                 << " (" << C->info.jamKegiatan << ") - peserta "
+                 << C->info.jumlahPeserta << "/" << C->info.kuota << endl;
             C = C->next;
             i++;
         }
@@ -267,7 +278,7 @@ void showAllEkskul(ListEkskul LE) {
 }
 
 void showEkskulSiswa(adrSiswa P) {
-    // tampilin ekskul apa aja yg diambil siswa P
+    // I.S. P ada; F.S. tampil ekskul yang diambil siswa P
     if (P == NULL) {
         cout << "Siswanya ga ketemu." << endl;
     } else {

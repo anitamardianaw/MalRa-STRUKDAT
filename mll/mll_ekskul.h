@@ -57,14 +57,14 @@ struct ListSiswa {
 };
 
 // siswa (parent) -> insert last
-void createListSiswa(ListSiswa &LS); // I.S. bebas; F.S. list siswa kosong
+void createListSiswa(ListSiswa &LS); // I.S. belum terdefinisi; F.S. list siswa kosong
 adrSiswa alokasiSiswa(InfotypeSiswa data); // I.S. data ada; F.S. node siswa baru jadi
 void insertLastSiswa(ListSiswa &LS, adrSiswa P); // I.S. LS & P ada; F.S. P masuk di akhir LS
 adrSiswa findSiswa(ListSiswa LS, string nisn); // I.S. LS & nisn ada; F.S. balikin alamat siswa atau NULL
 void deleteSiswa(ListSiswa &LS, string nisn, adrSiswa &P); // I.S. LS & nisn ada; F.S. relasi & node siswa kehapus
 
 // kskul (child) -> insert first
-void createListEkskul(ListEkskul &LE); // I.S. bebas; F.S. list ekskul kosong
+void createListEkskul(ListEkskul &LE); // I.S. belum terdefinisi; F.S. list ekskul kosong
 adrEkskul alokasiEkskul(InfotypeEkskul data); // I.S. data ada; F.S. node ekskul baru jadi
 void insertFirstEkskul(ListEkskul &LE, adrEkskul C); // I.S. LE & C ada; F.S. C masuk di awal LE
 adrEkskul findEkskul(ListEkskul LE, string kodeEkskul); // I.S. LE & kode ada; F.S. balikin alamat ekskul atau NULL
