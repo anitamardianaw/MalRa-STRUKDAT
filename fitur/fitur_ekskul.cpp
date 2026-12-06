@@ -33,7 +33,6 @@ bool daftarEkskulSiswa(ListSiswa LS, ListEkskul LE, string nisn, string kodeEksk
 
         if (!sudahAmbil && !kuotaPenuh && !jadwalBentrok) {
             insertLastRelasi(S, alokasiRelasi(C));
-            C->info.jumlahPeserta++;
             berhasil = true;
         }
     }
