@@ -83,12 +83,12 @@ int main() {
 
         if (pilih == 1) {
             InfotypeSiswa data;
-            cout << "NISN                                : ";
+            cout << "NISN : ";
             cin >> data.nisn;
             cin.ignore();
             cout << "Nama Lengkap (contoh: Dillah Emeylia) : ";
             getline(cin, data.nama);
-            cout << "Kelas                               : ";
+            cout << "Kelas : ";
             getline(cin, data.kelas);
 
             if (findSiswa(LS, data.nisn) == NULL) {
@@ -104,9 +104,9 @@ int main() {
             cin.ignore();
             cout << "Nama Ekstrakurikuler : ";
             getline(cin, data.namaEkskul);
-            cout << "Jam Kegiatan         : ";
+            cout << "Jam Kegiatan : ";
             getline(cin, data.jamKegiatan);
-            cout << "Kuota Peserta        : ";
+            cout << "Kuota Peserta : ";
             cin >> data.kuota;
             data.jumlahPeserta = 0;
 
@@ -123,7 +123,7 @@ int main() {
             showAllEkskul(LE);
         } else if (pilih == 4) {
             string nisn, kode;
-            cout << "NISN Siswa           : ";
+            cout << "NISN Siswa : ";
             cin >> nisn;
             cout << "Kode Ekstrakurikuler : ";
             cin >> kode;
@@ -140,13 +140,13 @@ int main() {
             showEkskulSiswa(findSiswa(LS, nisn));
         } else if (pilih == 6) {
             InfotypePresensi p;
-            cout << "NISN Siswa                               : ";
+            cout << "NISN Siswa : ";
             cin >> p.nisn;
-            cout << "Kode Ekstrakurikuler                     : ";
+            cout << "Kode Ekstrakurikuler : ";
             cin >> p.kodeEkskul;
             cout << "Tanggal (DD/MM/YYYY, contoh: 06/12/2026) : ";
             cin >> p.tanggal;
-            cout << "Status Kehadiran (Hadir/Izin/Sakit)  : ";
+            cout << "Status Kehadiran (Hadir/Izin/Sakit) : ";
             cin >> p.status;
 
             if (catatPresensiSiswa(TP, LS, p)) {
@@ -169,7 +169,7 @@ int main() {
             tampilEkskulKurangKuota(LE, batas);
         } else if (pilih == 9) {
             string nisn, kode;
-            cout << "NISN Siswa           : ";
+            cout << "NISN Siswa : ";
             cin >> nisn;
             cout << "Kode Ekstrakurikuler : ";
             cin >> kode;
@@ -181,7 +181,7 @@ int main() {
             }
         } else if (pilih == 10) {
             string nisn, kode;
-            cout << "NISN Siswa           : ";
+            cout << "NISN Siswa : ";
             cin >> nisn;
             cout << "Kode Ekstrakurikuler : ";
             cin >> kode;
