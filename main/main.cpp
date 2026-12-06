@@ -5,7 +5,7 @@
 #include "../fitur/fitur_ekskul.h"
 using namespace std;
 
-// isi data awal biar pas dites ga kosong banget
+// isi data awal biar pas dites ga kosong
 void isiDataAwal(ListSiswa &LS, ListEkskul &LE) {
     InfotypeSiswa s1 = {"1001", "Anita Mardiana", "X IPA 1"};
     InfotypeSiswa s2 = {"1002", "Dillah Emeylia", "XI IPS 2"};
@@ -83,12 +83,12 @@ int main() {
 
         if (pilih == 1) {
             InfotypeSiswa data;
-            cout << "NISN  : ";
+            cout << "NISN                                : ";
             cin >> data.nisn;
             cin.ignore();
-            cout << "Nama  : ";
+            cout << "Nama Lengkap (contoh: Dillah Emeylia) : ";
             getline(cin, data.nama);
-            cout << "Kelas : ";
+            cout << "Kelas                               : ";
             getline(cin, data.kelas);
 
             if (findSiswa(LS, data.nisn) == NULL) {
@@ -140,13 +140,13 @@ int main() {
             showEkskulSiswa(findSiswa(LS, nisn));
         } else if (pilih == 6) {
             InfotypePresensi p;
-            cout << "NISN Siswa           : ";
+            cout << "NISN Siswa                               : ";
             cin >> p.nisn;
-            cout << "Kode Ekstrakurikuler : ";
+            cout << "Kode Ekstrakurikuler                     : ";
             cin >> p.kodeEkskul;
-            cout << "Tanggal              : ";
+            cout << "Tanggal (DD/MM/YYYY, contoh: 06/12/2026) : ";
             cin >> p.tanggal;
-            cout << "Status Kehadiran     : ";
+            cout << "Status Kehadiran (Hadir/Izin/Sakit)  : ";
             cin >> p.status;
 
             if (catatPresensiSiswa(TP, LS, p)) {
