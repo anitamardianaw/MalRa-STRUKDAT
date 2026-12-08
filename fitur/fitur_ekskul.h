@@ -3,8 +3,8 @@
 
 #include <iostream>
 #include <string>
-#include "mll_ekskul.h"
-#include "bst_presensi.h"
+#include "../mll/mll_ekskul.h"
+#include "../bst/bst_presensi.h"
 using namespace std;
 
 // fungsionalitas saran: antrian saat kuota ekskul penuh

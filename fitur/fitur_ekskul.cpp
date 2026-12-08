@@ -6,10 +6,10 @@ using namespace std;
 bool cekBentrokJadwal(adrSiswa S, string jamTarget) {
     // I.S. S & jamTarget ada; F.S. balikin true kalau jadwal target bentrok dengan ekskul yg sudah diambil S
     bool bentrok = false;
-    if (S != NULL) {
+    if (S != nullptr) {
         adrRelasi R = S->firstRelasi;
-        while (R != NULL && !bentrok) {
-            if (R->ekskul != NULL && R->ekskul->info.jamKegiatan == jamTarget) {
+        while (R != nullptr && !bentrok) {
+            if (R->ekskul != nullptr && R->ekskul->info.jamKegiatan == jamTarget) {
                 bentrok = true;
             } else {
                 R = R->next;
@@ -26,8 +26,8 @@ bool daftarEkskulSiswa(ListSiswa LS, ListEkskul LE, string nisn, string kodeEksk
     adrSiswa S = findSiswa(LS, nisn);
     adrEkskul C = findEkskul(LE, kodeEkskul);
 
-    if (S != NULL && C != NULL) {
-        bool sudahAmbil = (findRelasi(S, kodeEkskul) != NULL);
+    if (S != nullptr && C != nullptr) {
+        bool sudahAmbil = (findRelasi(S, kodeEkskul) != nullptr);
         bool kuotaPenuh = (C->info.jumlahPeserta >= C->info.kuota);
         bool jadwalBentrok = cekBentrokJadwal(S, C->info.jamKegiatan);
 
@@ -42,14 +42,14 @@ bool daftarEkskulSiswa(ListSiswa LS, ListEkskul LE, string nisn, string kodeEksk
 // inti tubes: ekskul terpopuler tanpa ubah list asli
 void tampilEkskulTerpopuler(ListEkskul LE) {
     // I.S. LE ada; F.S. cetak ekskul urut peserta terbanyak tanpa ubah LE asli
-    if (LE.first == NULL) {
+    if (LE.first == nullptr) {
         cout << "Belum ada data ekskul." << endl;
     } else {
         // disalin ke list baru biar urutan LE aslinya ga ikut keacak
         ListEkskul salinan;
         createListEkskul(salinan);
         adrEkskul curr = LE.first;
-        while (curr != NULL) {
+        while (curr != nullptr) {
             adrEkskul nodeBaru = alokasiEkskul(curr->info);
             nodeBaru->info.jumlahPeserta = curr->info.jumlahPeserta;
             insertFirstEkskul(salinan, nodeBaru);
@@ -60,7 +60,7 @@ void tampilEkskulTerpopuler(ListEkskul LE) {
         while (tukar) {
             tukar = false;
             adrEkskul p = salinan.first;
-            while (p != NULL && p->next != NULL) {
+            while (p != nullptr && p->next != nullptr) {
                 if (p->info.jumlahPeserta < p->next->info.jumlahPeserta) {
                     InfotypeEkskul temp = p->info;
                     p->info = p->next->info;
@@ -74,14 +74,14 @@ void tampilEkskulTerpopuler(ListEkskul LE) {
         cout << "Ekskul terpopuler:" << endl;
         adrEkskul tampil = salinan.first;
         int rank = 1;
-        while (tampil != NULL) {
+        while (tampil != nullptr) {
             cout << rank << ". " << tampil->info.kodeEkskul << " - " << tampil->info.namaEkskul
                  << " (" << tampil->info.jumlahPeserta << " peserta)" << endl;
             tampil = tampil->next;
             rank++;
         }
 
-        while (salinan.first != NULL) {
+        while (salinan.first != nullptr) {
             adrEkskul hapus = salinan.first;
             salinan.first = salinan.first->next;
             delete hapus;
@@ -92,13 +92,13 @@ void tampilEkskulTerpopuler(ListEkskul LE) {
 // inti tubes: ekskul di bawah kuota minimal
 void tampilEkskulKurangKuota(ListEkskul LE, int kuotaMinimal) {
     // I.S. LE & kuotaMinimal ada; F.S. cetak ekskul yang pesertanya kurang dari kuotaMinimal
-    if (LE.first == NULL) {
+    if (LE.first == nullptr) {
         cout << "Belum ada data ekskul." << endl;
     } else {
         cout << "Ekskul di bawah kuota minimal (" << kuotaMinimal << "):" << endl;
         adrEkskul C = LE.first;
         int no = 1;
-        while (C != NULL) {
+        while (C != nullptr) {
             if (C->info.jumlahPeserta < kuotaMinimal) {
                 cout << no << ". " << C->info.kodeEkskul << " - " << C->info.namaEkskul
                      << " (" << C->info.jumlahPeserta << "/" << kuotaMinimal << ")" << endl;
@@ -119,14 +119,14 @@ bool masukWaitingList(ListWaiting &LW, ListSiswa LS, ListEkskul LE, string nisn,
     adrSiswa S = findSiswa(LS, nisn);
     adrEkskul C = findEkskul(LE, kodeEkskul);
 
-    if (S != NULL && C != NULL) {
-        bool sudahAmbil = (findRelasi(S, kodeEkskul) != NULL);
+    if (S != nullptr && C != nullptr) {
+        bool sudahAmbil = (findRelasi(S, kodeEkskul) != nullptr);
         bool kuotaPenuh = (C->info.jumlahPeserta >= C->info.kuota);
 
         // cek dulu biar ga dobel antriannya
         bool sudahAntre = false;
         adrWaiting cek = LW.first;
-        while (cek != NULL && !sudahAntre) {
+        while (cek != nullptr && !sudahAntre) {
             if (cek->nisn == nisn && cek->kodeEkskul == kodeEkskul) {
                 sudahAntre = true;
             } else {
@@ -138,13 +138,13 @@ bool masukWaitingList(ListWaiting &LW, ListSiswa LS, ListEkskul LE, string nisn,
             adrWaiting baru = new ElmWaiting;
             baru->nisn = nisn;
             baru->kodeEkskul = kodeEkskul;
-            baru->next = NULL;
+            baru->next = nullptr;
 
-            if (LW.first == NULL) {
+            if (LW.first == nullptr) {
                 LW.first = baru;
             } else {
                 adrWaiting Q = LW.first;
-                while (Q->next != NULL) {
+                while (Q->next != nullptr) {
                     Q = Q->next;
                 }
                 Q->next = baru;
@@ -161,9 +161,9 @@ void cetakKartuAnggota(ListSiswa LS, ListEkskul LE, string nisn, string kodeEksk
     adrSiswa S = findSiswa(LS, nisn);
     adrEkskul C = findEkskul(LE, kodeEkskul);
 
-    if (S == NULL || C == NULL) {
+    if (S == nullptr || C == nullptr) {
         cout << "Siswa atau ekskul ga ketemu." << endl;
-    } else if (findRelasi(S, kodeEkskul) == NULL) {
+    } else if (findRelasi(S, kodeEkskul) == nullptr) {
         cout << "Siswa belum terdaftar di " << C->info.namaEkskul << "." << endl;
     } else {
         cout << "Kartu Anggota: " << S->info.nisn << " - " << S->info.nama
@@ -175,11 +175,11 @@ void cetakKartuAnggota(ListSiswa LS, ListEkskul LE, string nisn, string kodeEksk
 // fungsionalitas saran: statistik kehadiran per kelas
 void tampilStatistikKelas(adrNode root, ListSiswa LS) {
     // I.S. root & LS ada; F.S. cetak status presensi siswa beserta kelasnya
-    if (root != NULL) {
+    if (root != nullptr) {
         tampilStatistikKelas(root->left, LS);
 
         adrSiswa S = findSiswa(LS, root->info.nisn);
-        if (S != NULL) {
+        if (S != nullptr) {
             cout << S->info.kelas << " - " << S->info.nisn << " (" << S->info.nama
                  << ") -> " << root->info.kodeEkskul << ": " << root->info.status << endl;
         }

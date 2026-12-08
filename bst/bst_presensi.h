@@ -3,7 +3,7 @@
 
 #include <iostream>
 #include <string>
-#include "mll_ekskul.h"
+#include "../mll/mll_ekskul.h"
 using namespace std;
 
 struct InfotypePresensi {
@@ -25,12 +25,12 @@ struct TreePresensi {
     adrNode root;
 };
 
-void createTree(TreePresensi &T); // I.S. belum terdefinisi; F.S. root jadi NULL
+void createTree(TreePresensi &T); // I.S. belum terdefinisi; F.S. root jadi nullptr
 adrNode alokasiNode(InfotypePresensi data); // I.S. data ada; F.S. balikin node baru
 void insertNode(adrNode &root, adrNode P); // I.S. root & P ada; F.S. P masuk sesuai nisn
-adrNode searchNode(adrNode root, string nisn); // I.S. root & nisn ada; F.S. balikin node atau NULL
-adrNode findMinNode(adrNode root); // I.S. root ada; F.S. balikin node nisn terkecil atau NULL
-adrNode findMaxNode(adrNode root); // I.S. root ada; F.S. balikin node nisn terbesar atau NULL
+adrNode searchNode(adrNode root, string nisn); // I.S. root & nisn ada; F.S. balikin node atau nullptr
+adrNode findMinNode(adrNode root); // I.S. root ada; F.S. balikin node nisn terkecil atau nullptr
+adrNode findMaxNode(adrNode root); // I.S. root ada; F.S. balikin node nisn terbesar atau nullptr
 void deleteNode(adrNode &root, string nisn, adrNode &P); // I.S. root & nisn ada; F.S. node kehapus & masuk ke P
 
 void inOrder(adrNode root); // I.S. root ada; F.S. tampil presensi urut nisn
