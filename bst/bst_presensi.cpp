@@ -164,7 +164,7 @@ int treeHeight(adrNode root) {
 }
 
 bool catatPresensiSiswa(TreePresensi &T, ListSiswa LS, InfotypePresensi data) {
-    // I.S. T, LS & data ada; F.S. masuk BST kalau nisn & ekskul valid
+    // I.S. T, LS & data ada; F.S. masuk/update BST kalau nisn & ekskul valid
     bool sukses = false;
     // cek dulu nisn-nya ada di list siswa MLL atau tidak
     adrSiswa S = findSiswa(LS, data.nisn);
@@ -173,7 +173,13 @@ bool catatPresensiSiswa(TreePresensi &T, ListSiswa LS, InfotypePresensi data) {
         // pastiin juga siswa ini memang terdaftar di ekskul tersebut
         adrRelasi R = findRelasi(S, data.kodeEkskul);
         if (R != nullptr) {
-            insertNode(T.root, alokasiNode(data));
+            adrNode ada = searchNode(T.root, data.nisn);
+            if (ada != nullptr) {
+                // kalau nisn sudah ada di BST, update data presensi terbaru
+                ada->info = data;
+            } else {
+                insertNode(T.root, alokasiNode(data));
+            }
             sukses = true;
         }
     }
