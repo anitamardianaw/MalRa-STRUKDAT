@@ -32,6 +32,7 @@ void tampilEkskulKurangKuota(ListEkskul LE, int kuotaMinimal); // I.S. LE & kuot
 
 // fungsionalitas saran
 bool masukWaitingList(ListWaiting &LW, ListSiswa LS, ListEkskul LE, string nisn, string kodeEkskul); // I.S. LW, LS, LE, nisn & kode ada; F.S. masuk antrian kalau kuota penuh & belum terdaftar
+void tampilWaitingList(ListWaiting LW); // I.S. LW ada; F.S. cetak semua antrean waiting list
 void cetakKartuAnggota(ListSiswa LS, ListEkskul LE, string nisn, string kodeEkskul); // I.S. LS, LE, nisn & kode ada; F.S. cetak kartu anggota kalau terdaftar di ekskul
 void tampilStatistikKelas(adrNode root, ListSiswa LS); // I.S. root & LS ada; F.S. cetak status presensi siswa beserta kelasnya
 

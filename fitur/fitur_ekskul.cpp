@@ -155,6 +155,23 @@ bool masukWaitingList(ListWaiting &LW, ListSiswa LS, ListEkskul LE, string nisn,
     return masuk;
 }
 
+// fungsionalitas saran: tampilkan isi waiting list
+void tampilWaitingList(ListWaiting LW) {
+    // I.S. LW ada; F.S. cetak semua antrean waiting list
+    if (LW.first == nullptr) {
+        cout << "Waiting list masih kosong." << endl;
+    } else {
+        cout << "Daftar Waiting List:" << endl;
+        adrWaiting Q = LW.first;
+        int no = 1;
+        while (Q != nullptr) {
+            cout << no << ". " << Q->nisn << " -> " << Q->kodeEkskul << endl;
+            Q = Q->next;
+            no++;
+        }
+    }
+}
+
 // fungsionalitas saran: cetak kartu anggota ekskul
 void cetakKartuAnggota(ListSiswa LS, ListEkskul LE, string nisn, string kodeEkskul) {
     // I.S. LS, LE, nisn & kode ada; F.S. cetak kartu anggota kalau terdaftar di ekskul
@@ -204,6 +221,7 @@ void tampilMenu() {
     cout << "9. Pendaftaran Antrean Waiting List" << endl;
     cout << "10. Cetak Kartu Anggota Ekstrakurikuler" << endl;
     cout << "11. Tampilkan Statistik Kehadiran per Kelas" << endl;
+    cout << "12. Tampilkan Antrean Waiting List" << endl;
     cout << "0. Keluar" << endl;
     cout << "Pilih menu: ";
 }

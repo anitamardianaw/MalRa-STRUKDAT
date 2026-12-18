@@ -289,10 +289,12 @@ void showEkskulSiswa(adrSiswa P) {
             adrRelasi R = P->firstRelasi;
             int i = 1;
             while (R != nullptr) {
-                cout << i << ". " << R->ekskul->info.kodeEkskul << " - "
-                     << R->ekskul->info.namaEkskul << " (" << R->ekskul->info.jamKegiatan << ")" << endl;
+                if (R->ekskul != nullptr) {
+                    cout << i << ". " << R->ekskul->info.kodeEkskul << " - "
+                         << R->ekskul->info.namaEkskul << " (" << R->ekskul->info.jamKegiatan << ")" << endl;
+                    i++;
+                }
                 R = R->next;
-                i++;
             }
         }
     }

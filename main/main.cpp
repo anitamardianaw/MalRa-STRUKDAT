@@ -14,7 +14,7 @@ int main() {
     createListSiswa(LS);
     createListEkskul(LE);
     createTree(TP);
-    LW.first = NULL; // I.S. belum terdefinisi; F.S. waiting list jadi NULL
+    LW.first = nullptr; // I.S. belum terdefinisi; F.S. waiting list jadi nullptr
 
     isiDataAwal(LS, LE);
 
@@ -33,7 +33,7 @@ int main() {
             cout << "Kelas : ";
             getline(cin, data.kelas);
 
-            if (findSiswa(LS, data.nisn) == NULL) {
+            if (findSiswa(LS, data.nisn) == nullptr) {
                 insertLastSiswa(LS, alokasiSiswa(data));
                 cout << "Data siswa berhasil ditambahkan." << endl;
             } else {
@@ -52,7 +52,7 @@ int main() {
             cin >> data.kuota;
             data.jumlahPeserta = 0;
 
-            if (findEkskul(LE, data.kodeEkskul) == NULL) {
+            if (findEkskul(LE, data.kodeEkskul) == nullptr) {
                 insertFirstEkskul(LE, alokasiEkskul(data));
                 cout << "Data ekstrakurikuler berhasil ditambahkan." << endl;
             } else {
@@ -97,7 +97,7 @@ int main() {
                 cout << "Pencatatan presensi gagal. Pastikan data siswa dan keanggotaan ekstrakurikuler sesuai." << endl;
             }
         } else if (pilih == 7) {
-            if (TP.root == NULL) {
+            if (TP.root == nullptr) {
                 cout << "Data presensi belum tersedia." << endl;
             } else {
                 tampilkanDetailPresensi(TP.root, LS);
@@ -129,11 +129,13 @@ int main() {
             cin >> kode;
             cetakKartuAnggota(LS, LE, nisn, kode);
         } else if (pilih == 11) {
-            if (TP.root == NULL) {
+            if (TP.root == nullptr) {
                 cout << "Data presensi belum tersedia." << endl;
             } else {
                 tampilStatistikKelas(TP.root, LS);
             }
+        } else if (pilih == 12) {
+            tampilWaitingList(LW);
         } else if (pilih != 0) {
             cout << "Pilihan menu tidak valid." << endl;
         }
