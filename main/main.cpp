@@ -3,7 +3,6 @@
 #include "../mll/mll_ekskul.h"
 #include "../bst/bst_presensi.h"
 #include "../fitur/fitur_ekskul.h"
-#include "main.h"
 using namespace std;
 
 int main() {

@@ -20,6 +20,10 @@ struct ListWaiting {
     adrWaiting first;
 };
 
+// menu dan data awal
+void tampilMenu(); // I.S. sembarang; F.S. menampilkan daftar menu utama sistem keanggotaan ekstrakurikuler
+void isiDataAwal(ListSiswa &LS, ListEkskul &LE); // I.S. LS dan LE terinisialisasi; F.S. terisi data awal siswa, ekskul, dan relasi awal
+
 // inti tubes
 bool cekBentrokJadwal(adrSiswa S, string jamTarget); // I.S. S & jamTarget ada; F.S. balikin true kalau jadwal target bentrok dengan ekskul yg sudah diambil S
 bool daftarEkskulSiswa(ListSiswa LS, ListEkskul LE, string nisn, string kodeEkskul); // I.S. LS, LE, nisn & kode ada; F.S. relasi masuk kalau kuota cukup & jadwal tidak bentrok

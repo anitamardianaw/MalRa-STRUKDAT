@@ -21,40 +21,19 @@ bool cekBentrokJadwal(adrSiswa S, string jamTarget) {
 
 // inti tubes: daftar ekskul + cek kuota & bentrok jadwal
 bool daftarEkskulSiswa(ListSiswa LS, ListEkskul LE, string nisn, string kodeEkskul) {
-    // I.S. LS, LE, nisn & kode ada; F.S. siswa terdaftar di 1 ekskul yang dipilih jika kuota cukup
+    // I.S. LS, LE, nisn & kode ada; F.S. relasi masuk kalau kuota cukup & jadwal tidak bentrok
     bool berhasil = false;
     adrSiswa S = findSiswa(LS, nisn);
     adrEkskul C = findEkskul(LE, kodeEkskul);
 
     if (S != nullptr && C != nullptr) {
-        if (findRelasi(S, kodeEkskul) != nullptr) {
-            cout << "Siswa sudah terdaftar di " << C->info.namaEkskul << "." << endl;
-        } else if (C->info.jumlahPeserta >= C->info.kuota) {
-            cout << "Kuota " << C->info.namaEkskul << " penuh." << endl;
-        } else if (S->firstRelasi == nullptr) {
+        bool sudahAmbil = (findRelasi(S, kodeEkskul) != nullptr);
+        bool kuotaPenuh = (C->info.jumlahPeserta >= C->info.kuota);
+        bool jadwalBentrok = cekBentrokJadwal(S, C->info.jamKegiatan);
+
+        if (!sudahAmbil && !kuotaPenuh && !jadwalBentrok) {
             insertLastRelasi(S, alokasiRelasi(C));
             berhasil = true;
-        } else {
-            adrEkskul lama = S->firstRelasi->ekskul;
-            if (cekBentrokJadwal(S, C->info.jamKegiatan)) {
-                cout << "Jadwal bentrok (" << C->info.jamKegiatan << ")! ";
-            }
-            cout << "Ekskul hanya pilih 1.\n";
-            cout << "1. Tetap di " << lama->info.namaEkskul << " (" << lama->info.jamKegiatan << ")\n";
-            cout << "2. Pindah ke " << C->info.namaEkskul << " (" << C->info.jamKegiatan << ")\n";
-            cout << "Pilih (1/2): ";
-
-            int opsi;
-            cin >> opsi;
-            if (opsi == 2) {
-                deleteRelasi(S, lama->info.kodeEkskul);
-                insertLastRelasi(S, alokasiRelasi(C));
-                cout << "Info: " << S->info.nama << " pindah ke " << C->info.namaEkskul
-                     << " (tetap 1 ekskul)." << endl;
-                berhasil = true;
-            } else {
-                cout << "Info: Tetap di " << lama->info.namaEkskul << "." << endl;
-            }
         }
     }
     return berhasil;
@@ -207,4 +186,24 @@ void tampilStatistikKelas(adrNode root, ListSiswa LS) {
 
         tampilStatistikKelas(root->right, LS);
     }
+}
+
+void tampilMenu() {
+    // I.S. sembarang; F.S. menampilkan daftar menu utama sistem keanggotaan ekstrakurikuler
+    cout << "\n============================================" << endl;
+    cout << "     SISTEM KEANGGOTAAN EKSTRAKURIKULER    " << endl;
+    cout << "============================================" << endl;
+    cout << "1. Tambah Data Siswa" << endl;
+    cout << "2. Tambah Data Ekstrakurikuler" << endl;
+    cout << "3. Tampilkan Seluruh Data Siswa dan Ekstrakurikuler" << endl;
+    cout << "4. Pendaftaran Ekstrakurikuler Siswa" << endl;
+    cout << "5. Tampilkan Ekstrakurikuler yang Diikuti Siswa" << endl;
+    cout << "6. Pencatatan Presensi Siswa (BST)" << endl;
+    cout << "7. Tampilkan Detail Presensi dan Ekstrakurikuler Siswa" << endl;
+    cout << "8. Tampilkan Ekstrakurikuler Terpopuler dan Kurang Kuota" << endl;
+    cout << "9. Pendaftaran Antrean Waiting List" << endl;
+    cout << "10. Cetak Kartu Anggota Ekstrakurikuler" << endl;
+    cout << "11. Tampilkan Statistik Kehadiran per Kelas" << endl;
+    cout << "0. Keluar" << endl;
+    cout << "Pilih menu: ";
 }
