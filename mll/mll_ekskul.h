@@ -63,7 +63,7 @@ void insertLastSiswa(ListSiswa &LS, adrSiswa P); // I.S. LS & P ada; F.S. P masu
 adrSiswa findSiswa(ListSiswa LS, string nisn); // I.S. LS & nisn ada; F.S. balikin alamat siswa atau nullptr
 void deleteSiswa(ListSiswa &LS, string nisn, adrSiswa &P); // I.S. LS & nisn ada; F.S. relasi & node siswa kehapus
 
-// kskul (child) -> insert first
+// ekskul (child) -> insert first
 void createListEkskul(ListEkskul &LE); // I.S. belum terdefinisi; F.S. list ekskul kosong
 adrEkskul alokasiEkskul(InfotypeEkskul data); // I.S. data ada; F.S. node ekskul baru jadi
 void insertFirstEkskul(ListEkskul &LE, adrEkskul C); // I.S. LE & C ada; F.S. C masuk di awal LE
@@ -76,9 +76,12 @@ void insertLastRelasi(adrSiswa P, adrRelasi R); // I.S. P & R ada; F.S. R masuk 
 adrRelasi findRelasi(adrSiswa P, string kodeEkskul); // I.S. P & kode ada; F.S. balikin alamat relasi atau nullptr
 void deleteRelasi(adrSiswa P, string kodeEkskul); // I.S. P & kode ada; F.S. relasi ekskul tsb kehapus
 
-// print
+// print & hitung
 void showAllSiswa(ListSiswa LS); // I.S. LS ada; F.S. print semua siswa
 void showAllEkskul(ListEkskul LE); // I.S. LE ada; F.S. print semua ekskul
 void showEkskulSiswa(adrSiswa P); // I.S. P ada; F.S. print ekskul yang diambil siswa P
+void showSiswaEkskul(ListSiswa LS, adrEkskul C); // I.S. LS & C ada; F.S. print semua siswa yang mengambil ekskul C
+int hitungEkskulSiswa(adrSiswa P); // I.S. P ada; F.S. mengembalikan jumlah ekskul (child) yang diambil siswa P
+int hitungSiswaEkskul(ListSiswa LS, string kodeEkskul); // I.S. LS & kodeEkskul ada; F.S. mengembalikan jumlah siswa (parent) yang mengambil ekskul tsb
 
 #endif

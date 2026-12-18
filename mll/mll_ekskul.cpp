@@ -299,3 +299,52 @@ void showEkskulSiswa(adrSiswa P) {
         }
     }
 }
+
+void showSiswaEkskul(ListSiswa LS, adrEkskul C) {
+    // I.S. LS & C ada; F.S. tampil semua siswa yang mengambil ekskul C
+    if (C == nullptr) {
+        cout << "Ekskulnya ga ketemu." << endl;
+    } else {
+        cout << "Siswa yang mengambil " << C->info.namaEkskul << " (" << C->info.kodeEkskul << "):" << endl;
+        adrSiswa P = LS.first;
+        int i = 1;
+        while (P != nullptr) {
+            if (findRelasi(P, C->info.kodeEkskul) != nullptr) {
+                cout << i << ". " << P->info.nisn << " - " << P->info.nama << " (" << P->info.kelas << ")" << endl;
+                i++;
+            }
+            P = P->next;
+        }
+        if (i == 1) {
+            cout << "- Belum ada siswa yang mengambil ekskul ini." << endl;
+        }
+    }
+}
+
+int hitungEkskulSiswa(adrSiswa P) {
+    // I.S. P ada; F.S. balikin jumlah ekskul (child) yang diambil siswa P
+    int total = 0;
+    if (P != nullptr) {
+        adrRelasi R = P->firstRelasi;
+        while (R != nullptr) {
+            if (R->ekskul != nullptr) {
+                total++;
+            }
+            R = R->next;
+        }
+    }
+    return total;
+}
+
+int hitungSiswaEkskul(ListSiswa LS, string kodeEkskul) {
+    // I.S. LS & kodeEkskul ada; F.S. balikin jumlah siswa (parent) yang mengambil ekskul tsb
+    int total = 0;
+    adrSiswa P = LS.first;
+    while (P != nullptr) {
+        if (findRelasi(P, kodeEkskul) != nullptr) {
+            total++;
+        }
+        P = P->next;
+    }
+    return total;
+}

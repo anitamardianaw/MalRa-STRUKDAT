@@ -136,6 +136,101 @@ int main() {
             }
         } else if (pilih == 12) {
             tampilWaitingList(LW);
+        } else if (pilih == 13) {
+            int sub = -1;
+            cout << "\nUtilitas / Uji BST" << endl;
+            cout << "1. In-Order" << endl;
+            cout << "2. Pre-Order" << endl;
+            cout << "3. Post-Order" << endl;
+            cout << "4. Info Tree (Jumlah Node, Tinggi, Min, Max)" << endl;
+            cout << "5. Hapus Node BST berdasarkan NISN" << endl;
+            cout << "Pilih: ";
+            cin >> sub;
+
+            if (sub == 1) {
+                if (TP.root == nullptr) {
+                    cout << "Tree presensi masih kosong." << endl;
+                } else {
+                    inOrder(TP.root);
+                }
+            } else if (sub == 2) {
+                if (TP.root == nullptr) {
+                    cout << "Tree presensi masih kosong." << endl;
+                } else {
+                    preOrder(TP.root);
+                }
+            } else if (sub == 3) {
+                if (TP.root == nullptr) {
+                    cout << "Tree presensi masih kosong." << endl;
+                } else {
+                    postOrder(TP.root);
+                }
+            } else if (sub == 4) {
+                if (TP.root == nullptr) {
+                    cout << "Tree presensi masih kosong." << endl;
+                } else {
+                    adrNode minNode = findMinNode(TP.root);
+                    adrNode maxNode = findMaxNode(TP.root);
+                    cout << "Jumlah Node : " << countNode(TP.root) << endl;
+                    cout << "Tinggi Tree : " << treeHeight(TP.root) << endl;
+                    if (minNode != nullptr && maxNode != nullptr) {
+                        cout << "Min NISN : " << minNode->info.nisn << endl;
+                        cout << "Max NISN : " << maxNode->info.nisn << endl;
+                    }
+                }
+            } else if (sub == 5) {
+                string nisnHapus;
+                cout << "NISN yang ingin dihapus dari BST : ";
+                cin >> nisnHapus;
+                adrNode dihapus = nullptr;
+                deleteNode(TP.root, nisnHapus, dihapus);
+                if (dihapus != nullptr) {
+                    cout << "Node presensi dengan NISN " << nisnHapus << " berhasil dihapus." << endl;
+                } else {
+                    cout << "Node dengan NISN tersebut tidak ditemukan di BST." << endl;
+                }
+            } else {
+                cout << "Pilihan utilitas tidak valid." << endl;
+            }
+        } else if (pilih == 14) {
+            int sub = -1;
+            cout << "\nUtilitas / Uji MLL" << endl;
+            cout << "1. Tampilkan Siswa dari Ekskul Tertentu" << endl;
+            cout << "2. Hitung Jumlah Ekskul yang Diambil Siswa" << endl;
+            cout << "3. Hitung Jumlah Siswa pada Ekskul Tertentu" << endl;
+            cout << "Pilih: ";
+            cin >> sub;
+
+            if (sub == 1) {
+                string kode;
+                cout << "Kode Ekstrakurikuler : ";
+                cin >> kode;
+                showSiswaEkskul(LS, findEkskul(LE, kode));
+            } else if (sub == 2) {
+                string nisn;
+                cout << "NISN Siswa : ";
+                cin >> nisn;
+                adrSiswa S = findSiswa(LS, nisn);
+                if (S != nullptr) {
+                    cout << "Jumlah ekskul yang diambil " << S->info.nama << " : "
+                         << hitungEkskulSiswa(S) << endl;
+                } else {
+                    cout << "Siswa tidak ditemukan." << endl;
+                }
+            } else if (sub == 3) {
+                string kode;
+                cout << "Kode Ekstrakurikuler : ";
+                cin >> kode;
+                adrEkskul C = findEkskul(LE, kode);
+                if (C != nullptr) {
+                    cout << "Jumlah siswa pada " << C->info.namaEkskul << " : "
+                         << hitungSiswaEkskul(LS, kode) << endl;
+                } else {
+                    cout << "Ekskul tidak ditemukan." << endl;
+                }
+            } else {
+                cout << "Pilihan utilitas tidak valid." << endl;
+            }
         } else if (pilih != 0) {
             cout << "Pilihan menu tidak valid." << endl;
         }

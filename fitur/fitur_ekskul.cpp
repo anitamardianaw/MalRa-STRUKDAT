@@ -222,6 +222,8 @@ void tampilMenu() {
     cout << "10. Cetak Kartu Anggota Ekstrakurikuler" << endl;
     cout << "11. Tampilkan Statistik Kehadiran per Kelas" << endl;
     cout << "12. Tampilkan Antrean Waiting List" << endl;
+    cout << "13. Utilitas / Uji BST" << endl;
+    cout << "14. Utilitas / Uji MLL" << endl;
     cout << "0. Keluar" << endl;
     cout << "Pilih menu: ";
 }
